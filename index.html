@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dany Editor: editor de código para aprender a programar</title>
+  <meta name="description" content="Editor de código educativo para Java, Python, SQL, HTML, CSS y JavaScript. Escribe, revisa, ejecuta y entrega tus prácticas en un solo lugar.">
+  <meta name="theme-color" content="#eaf1fd">
+  <script>
+    // Va aquí, antes de los estilos, para que la página no parpadee con el tema equivocado.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('dany-editor:tema'); } catch (error) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      if (dark) document.querySelector('meta[name="theme-color"]').content = '#171b38';
+    })();
+  </script>
+  <link rel="canonical" href="https://kingslave.github.io/App-DanyEditor/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Dany Editor">
+  <meta property="og:description" content="Editor de código educativo para escribir, revisar, ejecutar y entregar prácticas de programación.">
+  <meta property="og:url" content="https://kingslave.github.io/App-DanyEditor/">
+  <meta property="og:image" content="https://kingslave.github.io/App-DanyEditor/assets/img/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/cabinet-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/general-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <!-- Sin módulos: así la página también funciona al abrir el archivo directamente. -->
+  <script defer src="assets/js/theme.js"></script>
+  <script defer src="assets/js/releases.js"></script>
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#inicio"><img src="assets/brand/logo.svg" width="40" height="40" alt="">Dany Editor</a>
+      <nav aria-label="Principal">
+        <a href="#estudiantes">Estudiantes</a>
+        <a href="#docentes">Docentes</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="nav-download" href="#descargas">Descargas</a>
+      </nav>
+      <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Tema oscuro" title="Cambiar entre tema claro y oscuro" data-theme-switch>
+        <span class="track">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1>Escribe, ejecuta y entrega tus prácticas de programación</h1>
+          <div>
+            <p class="lead">Dany Editor es un editor de código para la escuela. Trabaja con Java, Python, SQL, HTML, CSS y JavaScript, en español y desde una sola ventana.</p>
+            <p class="hero-action">
+              <a class="button" href="#descargas" data-main-download>Ver descargas</a>
+              <span data-main-note role="status">Próximamente para Windows y Mac.</span>
+            </p>
+          </div>
+        </div>
+        <picture class="shot shot-hero">
+          <source media="(max-width: 700px)" srcset="assets/img/editor-movil-900.webp" width="900" height="960">
+          <img src="assets/img/editor-1280.webp" srcset="assets/img/editor-1280.webp 1280w, assets/img/editor-2560.webp 2560w" sizes="(max-width: 1280px) 94vw, 1200px" width="2560" height="1476" fetchpriority="high" alt="Dany Editor con un programa en Java. Al escribir el nombre de un objeto aparece la lista de sus métodos, y abajo se ve la consola con los datos capturados.">
+        </picture>
+      </div>
+    </section>
+
+    <section class="students" id="estudiantes">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Crea un proyecto y empieza a programar</h2>
+          <p>Escribe tu código y presiona Ejecutar. Los errores se señalan antes de compilar y la consola te deja capturar datos mientras el programa corre.</p>
+        </div>
+
+        <figure class="feature-wide">
+          <picture class="shot">
+            <source media="(max-width: 700px)" srcset="assets/img/disenador-movil-900.webp" width="900" height="527">
+            <img src="assets/img/disenador-1200.webp" srcset="assets/img/disenador-1200.webp 1200w, assets/img/disenador-2400.webp 2400w" sizes="(max-width: 1280px) 94vw, 1200px" width="2400" height="1448" loading="lazy" decoding="async" alt="Diseñador visual con un formulario de registro de alumnos, la lista de componentes para arrastrar y las propiedades de la ventana.">
+          </picture>
+          <figcaption>
+            <h3>Diseña ventanas de Java arrastrando componentes</h3>
+            <p>Acomoda botones, campos y tablas, y ajusta sus propiedades. Dany Editor escribe el código de la ventana y nunca reemplaza el tuyo sin que lo confirmes.</p>
+          </figcaption>
+        </figure>
+
+        <div class="pair">
+          <figure>
+            <picture class="shot">
+              <source media="(max-width: 700px)" srcset="assets/img/sql-movil-900.webp" width="900" height="848">
+              <img src="assets/img/sql-900.webp" srcset="assets/img/sql-900.webp 900w, assets/img/sql-1600.webp 1600w" sizes="(max-width: 1280px) 46vw, 580px" width="1600" height="1031" loading="lazy" decoding="async" alt="Consulta SQL de préstamos de libros con el resultado mostrado como tabla.">
+            </picture>
+            <figcaption>
+              <h3>Practica SQL sin instalar un servidor</h3>
+              <p>Usa la base de práctica incluida o conéctate a PostgreSQL, MySQL, MariaDB o SQLite. Los resultados aparecen como tablas.</p>
+            </figcaption>
+          </figure>
+          <figure>
+            <picture class="shot">
+              <source media="(max-width: 700px)" srcset="assets/img/colores-movil-900.webp" width="900" height="1084">
+              <img src="assets/img/colores-900.webp" srcset="assets/img/colores-900.webp 900w, assets/img/colores-1600.webp 1600w" sizes="(max-width: 1280px) 46vw, 580px" width="1600" height="1031" loading="lazy" decoding="async" alt="Hoja de estilos con muestras de color junto a cada valor y el selector de color abierto.">
+            </picture>
+            <figcaption>
+              <h3>Mira tu página mientras la escribes</h3>
+              <p>La vista previa se actualiza al escribir. Junto a cada color de tu hoja de estilos ves su tono, y lo cambias desde un selector.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <dl class="details">
+          <div><dt>Sugerencias que entienden tu código</dt><dd>Propone métodos, constructores e importaciones según el tipo de cada variable, y completa abreviaturas de HTML y CSS.</dd></div>
+          <div><dt>Tu trabajo se recupera</dt><dd>Guarda copias automáticas para volver a lo último que escribiste si el equipo se apaga.</dd></div>
+          <div><dt>Una carpeta por proyecto</dt><dd>Cada proyecto conserva sus archivos juntos, con tu nombre y número de control en la primera línea.</dd></div>
+          <div><dt>A tu manera</dt><dd>Interfaz en español o inglés, tema claro u oscuro y atajos de teclado conocidos.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="teachers" id="docentes">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Para docentes: del ejercicio a la revisión</h2>
+          <p>Prepara una plantilla con las reglas y los ejercicios de tu práctica o examen. El grupo la abre, trabaja y te entrega un solo archivo.</p>
+        </div>
+
+        <figure class="split">
+          <picture class="shot">
+            <source media="(max-width: 700px)" srcset="assets/img/ejercicios-movil-900.webp" width="900" height="359">
+            <img src="assets/img/ejercicios-900.webp" srcset="assets/img/ejercicios-900.webp 900w, assets/img/ejercicios-1600.webp 1600w" sizes="(max-width: 1280px) 58vw, 720px" width="1600" height="1031" loading="lazy" decoding="async" alt="Examen en Python con dos ejercicios. El primero muestra tres de tres pruebas aprobadas y su puntaje.">
+          </picture>
+          <figcaption>
+            <h3>Ejercicios que se prueban solos</h3>
+            <p>Define entradas, resultados esperados y puntos. Agrega casos ocultos para comprobar que la solución funciona más allá de los ejemplos.</p>
+            <p>En un examen puedes bloquear el pegado de texto externo, pedir que se justifique y fijar una hora de cierre.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="split split-alt">
+          <picture class="shot">
+            <source media="(max-width: 700px)" srcset="assets/img/evolucion-movil-900.webp" width="900" height="690">
+            <img src="assets/img/evolucion-900.webp" srcset="assets/img/evolucion-900.webp 900w, assets/img/evolucion-1600.webp 1600w" sizes="(max-width: 1280px) 58vw, 720px" width="1600" height="923" loading="lazy" decoding="async" alt="Evolución de un archivo de Python: líneas agregadas en verde y eliminadas en rojo, con botones para avanzar entre versiones.">
+          </picture>
+          <figcaption>
+            <h3>Revisa cómo se hizo, no solo el resultado</h3>
+            <p>Recorre la evolución de cada archivo paso a paso y consulta el reporte de actividad del proyecto.</p>
+            <p>También puedes revisar una carpeta completa de entregas y comparar su estructura. Las coincidencias son una señal para revisar, no una prueba de copia.</p>
+          </figcaption>
+        </figure>
+
+        <p class="delivery"><strong>Una entrega, un archivo.</strong> El estudiante exporta su proyecto y lo sube a Moodle, Classroom, Canvas o la plataforma que ya usas.</p>
+      </div>
+    </section>
+
+    <section class="downloads" id="descargas">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Descarga Dany Editor</h2>
+          <p>El editor avisa cuando hay una versión nueva y pregunta antes de descargarla.</p>
+        </div>
+
+        <div class="platforms">
+          <article data-platform="windows">
+            <h3>Windows</h3>
+            <p class="own" data-own hidden>Tu equipo</p>
+            <p>Para equipos de 64 bits. Se instala en tu usuario, sin permiso de administrador.</p>
+            <div class="get">
+              <p class="soon" data-soon>Próximamente</p>
+              <a class="button" data-variant="x64" hidden>Descargar para Windows</a>
+              <a class="text-link" data-variant="arm64" hidden>Descargar para Windows con procesador ARM</a>
+              <p class="info" data-info></p>
+            </div>
+          </article>
+          <article data-platform="mac">
+            <h3>Mac</h3>
+            <p class="own" data-own hidden>Tu equipo</p>
+            <p>Para Mac con procesador Apple (M1 o posterior) y macOS 12 o más reciente.</p>
+            <div class="get">
+              <p class="soon" data-soon>Próximamente</p>
+              <a class="button" data-variant="arm64" hidden>Descargar para Mac</a>
+              <a class="text-link" data-variant="x64" hidden>Descargar para Mac con procesador Intel</a>
+              <p class="info" data-info></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="error" data-error role="alert" hidden>
+          <p>No pudimos consultar si ya hay una versión disponible. Revisa tu conexión e inténtalo de nuevo.</p>
+          <button type="button" data-retry>Volver a intentar</button>
+        </div>
+        <noscript><p class="error">Activa JavaScript en tu navegador para ver las descargas disponibles.</p></noscript>
+
+        <div class="needs">
+          <h3>Qué necesitas según el lenguaje</h3>
+          <dl>
+            <div><dt>SQL, HTML y CSS</dt><dd>Nada más. Funcionan al instalar el editor.</dd></div>
+            <div><dt>Java</dt><dd>Un kit de desarrollo de Java (JDK).</dd></div>
+            <div><dt>Python</dt><dd>Python 3.</dd></div>
+            <div><dt>JavaScript</dt><dd>Node.js para ejecutar archivos en la consola.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="preguntas">
+      <div class="wrap faq-grid">
+        <h2>Preguntas frecuentes</h2>
+        <div>
+          <details>
+            <summary>¿Necesito internet para usarlo?</summary>
+            <p>No para escribir, ejecutar y guardar tus programas. Sí para descargar versiones nuevas o conectarte a una base de datos remota.</p>
+          </details>
+          <details>
+            <summary>¿Puedo usarlo sin una plantilla de mi docente?</summary>
+            <p>Sí. Crea un proyecto con tu nombre y número de control y trabaja libremente. Las plantillas solo agregan los ejercicios y las reglas de una práctica o examen.</p>
+          </details>
+          <details>
+            <summary>¿Habrá versión para Linux?</summary>
+            <p>Sí, más adelante. Las primeras versiones serán para Windows y Mac.</p>
+          </details>
+          <details>
+            <summary>¿El editor decide si alguien copió?</summary>
+            <p>No. Muestra la evolución del trabajo y las coincidencias entre entregas para que el docente las revise y decida.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <p class="brand"><img src="assets/brand/logo.svg" width="32" height="32" alt="" loading="lazy">Dany Editor</p>
+      <p>Creado por Carlos Reyes Dueñas</p>
+    </div>
+  </footer>
+</body>
+</html>
